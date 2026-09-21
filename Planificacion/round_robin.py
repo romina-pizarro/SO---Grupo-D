@@ -1,3 +1,5 @@
+#Este algoritmo se llama asi porque reparte como un torta de pastel en parte, round robin trabaja con un quantum,
+#el cual es la cantidad maxima de tiempo que un proceso puede utilizar la CPU en cada turno
 
 def ejecutar_round_robin(procesos, quantum):
 
