@@ -1,0 +1,73 @@
+"""Algoritmo FIFO (First In, First Out) para reemplazo de páginas."""
+
+from typing import Any, Hashable, Iterable
+
+
+def _validar_entrada(referencias: Iterable[Hashable], num_marcos: int) -> list[Hashable]:
+    """Valida y convierte las referencias a una lista."""
+    if isinstance(num_marcos, bool) or not isinstance(num_marcos, int) or num_marcos <= 0:
+        raise ValueError("La cantidad de marcos debe ser un entero mayor que cero.")
+
+    try:
+        paginas = list(referencias)
+    except TypeError as exc:
+        raise ValueError("Las referencias deben ser una secuencia de páginas.") from exc
+
+    for pagina in paginas:
+        if pagina is None:
+            raise ValueError("None está reservado para representar un marco vacío.")
+        try:
+            hash(pagina)
+        except TypeError as exc:
+            raise ValueError("Cada página debe ser un valor hashable, por ejemplo un número o texto.") from exc
+
+    return paginas
+
+
+def reemplazo_fifo(referencias: Iterable[Hashable], num_marcos: int) -> dict[str, Any]:
+    
+
+    
+    paginas = _validar_entrada(referencias, num_marcos)
+    marcos: list[Hashable | None] = [None] * num_marcos
+    siguiente_reemplazo = 0
+    fallos = 0
+    aciertos = 0
+    historial: list[dict[str, Any]] = []
+
+    for paso, pagina in enumerate(paginas, start=1):
+        reemplazada = None
+
+        if pagina in marcos:
+            resultado = "ACIERTO"
+            aciertos += 1
+        else:
+            resultado = "FALLO"
+            fallos += 1
+
+            if None in marcos:
+                indice = marcos.index(None)
+                marcos[indice] = pagina
+                siguiente_reemplazo = (indice + 1) % num_marcos
+            else:
+                reemplazada = marcos[siguiente_reemplazo]
+                marcos[siguiente_reemplazo] = pagina
+                siguiente_reemplazo = (siguiente_reemplazo + 1) % num_marcos
+
+        historial.append({
+            "paso": paso,
+            "pagina": pagina,
+            "marcos": marcos.copy(),
+            "resultado": resultado,
+            "reemplazada": reemplazada,
+        })
+
+    return {
+        "algoritmo": "FIFO",
+        "referencias": paginas,
+        "num_marcos": num_marcos,
+        "fallos": fallos,
+        "aciertos": aciertos,
+        "historial": historial,
+        "marcos_finales": marcos.copy(),
+    }
