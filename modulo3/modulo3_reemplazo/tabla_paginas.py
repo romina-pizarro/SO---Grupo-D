@@ -1,22 +1,27 @@
-"""Tabla de páginas de un proceso: página lógica -> marco físico."""
 
-
+""" verifica que el valor es entero y esta dentro del rango permitido""'
 def validar_entero(valor, nombre, minimo, maximo=None):
     if type(valor) is not int:
         raise ValueError(f"{nombre} debe ser un entero.")
     if valor < minimo or (maximo is not None and valor > maximo):
         raise ValueError(f"{nombre} está fuera del rango permitido.")
-
+"
 
 class TablaPaginas:
+
+"""Guarda la correspondencia entre páginas lógicas y marcos físicos."""
+
     def __init__(self, cantidad_paginas, cantidad_marcos):
         validar_entero(cantidad_paginas, "Cantidad de páginas", 1)
         validar_entero(cantidad_marcos, "Cantidad de marcos", 1)
+        # Guarda cuántos marcos físicos tiene la memoria.
         self.cantidad_marcos = cantidad_marcos
         # None significa que la página no está en memoria física.
         self._entradas = [None] * cantidad_paginas
 
     def obtener_marco(self, pagina):
+        # Valida el número de página.
+        # Con 5 entradas, las paginas válidas son de 0 a 4.
         validar_entero(pagina, "Página", 0, len(self._entradas) - 1)
         return self._entradas[pagina]
 
