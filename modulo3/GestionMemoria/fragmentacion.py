@@ -51,7 +51,7 @@ def mostrar_fragmentacion(resultado):
 
 
 if __name__ == "__main__":
-    from asignacion_contigua import (asignacion_contigua, liberar_memoria)
+    from Modulo3.GestionMemoria.asignacion_contigua import (asignacion_contigua, liberar_memoria)
 
     resultado = asignacion_contigua(100, [("P1", 20), ("P2", 30), ("P3", 20)])
 
