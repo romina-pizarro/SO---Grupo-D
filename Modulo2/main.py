@@ -1,39 +1,35 @@
 from threading import Thread
 import productor_consumidor as pc
-from utilidades import pedir_entero
 
 
-def main():
-    print("=" * 50)
-    print("   SIMULADOR PRODUCTOR-CONSUMIDOR")
-    print("=" * 50)
+def ejecutar_simulacion(num_productores=2, num_consumidores=2):
 
-    num_productores = pedir_entero("Ingrese la cantidad de productores: ")
-    num_consumidores = pedir_entero("Ingrese la cantidad de consumidores: ")
-
+    pc.almacen.clear()
     pc.total_producidos = 0
     pc.total_consumidos = 0
 
-    print("\nConfiguracion de la simulacion")
-    print(f"Capacidad del almacen: {pc.CAPACIDAD}")
-    print(f"Productores: {num_productores}")
-    print(f"Consumidores: {num_consumidores}")
-    print(f"Insumos por productor: {pc.INSUMOS_POR_PRODUCTOR}")
-    print(f"Total esperado de insumos: {num_productores * pc.INSUMOS_POR_PRODUCTOR}")
-    print("-" * 50)
-
     consumidores = [
-        Thread(target=pc.cocinero, args=(f"Cocinero {i + 1}",))
+        Thread(
+            target=pc.cocinero,
+            args=(f"Cocinero {i + 1}",)
+        )
         for i in range(num_consumidores)
     ]
 
     productores = [
-        Thread(target=pc.proveedor, args=(f"Proveedor {i + 1}", pc.INSUMOS_POR_PRODUCTOR))
+        Thread(
+            target=pc.proveedor,
+            args=(
+                f"Proveedor {i + 1}",
+                pc.INSUMOS_POR_PRODUCTOR
+            )
+        )
         for i in range(num_productores)
     ]
 
     for hilo in consumidores:
         hilo.start()
+
     for hilo in productores:
         hilo.start()
 
@@ -46,15 +42,41 @@ def main():
     for hilo in consumidores:
         hilo.join()
 
+    esperado = (
+        num_productores
+        * pc.INSUMOS_POR_PRODUCTOR
+    )
+
+    correcto = (
+        pc.total_producidos == esperado
+        and pc.total_consumidos == esperado
+        and len(pc.almacen) == 0
+    )
+
+    return {
+        "producidos": pc.total_producidos,
+        "consumidos": pc.total_consumidos,
+        "restantes": len(pc.almacen),
+        "carreras": 0,
+        "correcto": correcto
+    }
+
+
+def main():
+    print("=" * 50)
+    print("   SIMULADOR PRODUCTOR-CONSUMIDOR")
+    print("=" * 50)
+
+    resultado = ejecutar_simulacion(2, 2)
+
     print("\n" + "=" * 50)
     print("   RESULTADOS DE LA SIMULACION")
     print("=" * 50)
-    print(f"Total producido: {pc.total_producidos}")
-    print(f"Total consumido: {pc.total_consumidos}")
-    print(f"Elementos restantes: {len(pc.almacen)}")
-    print(f"Capacidad maxima: {pc.CAPACIDAD}")
+    print(f"Total producido: {resultado['producidos']}")
+    print(f"Total consumido: {resultado['consumidos']}")
+    print(f"Elementos restantes: {resultado['restantes']}")
 
-    if pc.total_producidos == pc.total_consumidos and len(pc.almacen) == 0:
+    if resultado["correcto"]:
         print("Resultado: simulacion finalizada correctamente.")
     else:
         print("Resultado: se debe revisar la ejecucion.")

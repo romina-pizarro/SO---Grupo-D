@@ -1,72 +1,18 @@
 from threading import Thread
 
-import productor_consumidor as pc
+from main import ejecutar_simulacion
 import productor_sin as ps
 
 
-NUM_PRODUCTORES = 5
-NUM_CONSUMIDORES = 5
+NUM_PRODUCTORES = 2
+NUM_CONSUMIDORES = 2
 RONDAS = 20
 
-
 def ejecutar_con_sincronizacion():
-
-    pc.almacen.clear()
-    pc.total_producidos = 0
-    pc.total_consumidos = 0
-
-    consumidores = [
-        Thread(
-            target=pc.cocinero,
-            args=(f"Cocinero {i + 1}",)
-        )
-        for i in range(NUM_CONSUMIDORES)
-    ]
-
-    productores = [
-        Thread(
-            target=pc.proveedor,
-            args=(
-                f"Proveedor {i + 1}",
-                pc.INSUMOS_POR_PRODUCTOR
-            )
-        )
-        for i in range(NUM_PRODUCTORES)
-    ]
-
-    for hilo in consumidores:
-        hilo.start()
-
-    for hilo in productores:
-        hilo.start()
-
-    for hilo in productores:
-        hilo.join()
-
-    for _ in consumidores:
-        pc.finalizar_consumidor()
-
-    for hilo in consumidores:
-        hilo.join()
-
-    esperado = (
-        NUM_PRODUCTORES
-        * pc.INSUMOS_POR_PRODUCTOR
+    return ejecutar_simulacion(
+        NUM_PRODUCTORES,
+        NUM_CONSUMIDORES
     )
-
-    correcto = (
-        pc.total_producidos == esperado
-        and pc.total_consumidos == esperado
-        and len(pc.almacen) == 0
-    )
-
-    return {
-        "producidos": pc.total_producidos,
-        "consumidos": pc.total_consumidos,
-        "restantes": len(pc.almacen),
-        "carreras": 0,
-        "correcto": correcto
-    }
 
 
 def ejecutar_sin_sincronizacion():
@@ -172,10 +118,8 @@ def main():
 
         if resultado_sin["carreras"] > 0:
             estado_sin = "CONDICION DE CARRERA"
-
         elif resultado_sin["correcto"]:
             estado_sin = "SIN ERROR VISIBLE"
-
         else:
             estado_sin = "ERROR"
 
@@ -223,7 +167,7 @@ def main():
     )
 
     print(
-        f"Condiciones de carrera detectadas en las 20 rondas: "
+        f"Condiciones de carrera detectadas en las {RONDAS} rondas: "
         f"{total_carreras}"
     )
 
