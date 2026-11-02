@@ -1,71 +1,54 @@
-import math
 import threading
 import time
 
-
-def validar(duracion, periodo):
-    if not all(math.isfinite(x) and x > 0 for x in (duracion, periodo)):
-        raise ValueError("Duracion y periodo deben ser positivos y finitos.")
-    # Se incluyen los avisos anteriores al final de la ventana.
-    return [k * periodo for k in range(1, math.ceil(duracion / periodo))
-            if k * periodo < duracion]
+DURACION = 3.25
+PERIODO = 0.5
 
 
-def simular_interrupciones(duracion=3.25, periodo=0.5, mostrar=True):
-    instantes = validar(duracion, periodo)
-    cpu = threading.Lock()  # Exclusión entre trabajo e ISR simulada.
+def simular_interrupciones(mostrar=True):
+    cpu = threading.Lock()  # ISR y trabajo no usan la CPU simulada a la vez.
     contexto = {"bloques": 0, "suma": 0}
-    memoria = []
-    eventos = []
-    contextos = []
+    memoria, eventos = [], []
     inicio = time.perf_counter()
 
     def isr(dato):
-        # Se ejecuta desde el hilo del dispositivo, entre bloques de trabajo.
-        # El candado impide que el trabajo útil y la ISR usen la CPU simulada
-        # a la vez. Esto NO es una interrupción real del procesador.
+        # La ISR corre en el hilo del dispositivo, no es una IRQ real.
         with cpu:
-            guardado = contexto.copy()  # Guardar el contexto del programa.
+            guardado = contexto.copy()  # Representa guardar el contexto.
             instante = time.perf_counter() - inicio
-            if mostrar:
-                print(f"[{instante:.2f} s] IRQ: pausar y guardar contexto.")
-            memoria.append(dato)  # La CPU simulada copia el dato en la ISR.
+            memoria.append(dato)       # La CPU simulada copia el dato.
             eventos.append(instante)
-            contexto.update(guardado)  # Restaurar el contexto del programa.
-            contextos.append(guardado)
+            contexto.update(guardado)  # Representa restaurar el contexto.
             if mostrar:
-                print(f"  ISR copia {dato}. Contexto restaurado; reanudar.")
+                print(f"[{instante:.2f} s] Dispositivo avisó; CPU recibió el dato {dato}")
 
     def dispositivo():
-        for numero, instante in enumerate(instantes, start=1):
-            time.sleep(max(0, inicio + instante - time.perf_counter()))
+        for numero in range(1, 7):
+            time.sleep(max(0, inicio + numero * PERIODO - time.perf_counter()))
             isr(numero * 10)  # El dispositivo inicia el aviso.
 
     hilo = threading.Thread(target=dispositivo)
     hilo.start()
     if mostrar:
-        print("INTERRUPCIONES: CPU realizando calculos...")
-    # Solo consulta el reloj para limitar su trabajo
-    while time.perf_counter() - inicio < duracion:
+        print("INTERRUPCIONES: la CPU calcula mientras espera avisos.")
+
+    while time.perf_counter() - inicio < DURACION:
         with cpu:
             contexto["suma"] += sum(n * n for n in range(1000))
             contexto["bloques"] += 1
-        time.sleep(0)  # Cede ejecución para que el hilo del aviso pueda atenderse.
+        time.sleep(0)  # Permite que el hilo del dispositivo atienda el aviso.
 
-    hilo.join()  # Espera bloqueante si quedan avisos retrasados por el SO.
+    hilo.join()
     resultado = {
-        "mecanismo": "Interrupciones",
-        "tiempo_es": eventos[-1] if eventos else 0.0,
+        "mecanismo": "Interrupciones", "tiempo_es": eventos[-1],
         "consultas": 0, "interrupciones": len(eventos),
         "trabajo_util": contexto["bloques"], "datos": memoria,
-        "eventos": eventos, "avisos_programados": instantes,
-        "resultado_calculo": contexto["suma"], "contextos": contextos,
+        "eventos": eventos, "resultado_calculo": contexto["suma"],
     }
     if mostrar:
         print(f"Datos: {memoria}")
-        print(f"Avisos atendidos: {len(eventos)}; tiempos: {[round(t, 2) for t in eventos]}")
-        print(f"Consultas: 0 | Trabajo util: {contexto['bloques']} bloques")
-        print(f"Resultado del calculo: {contexto['suma']}")
+        print(f"Avisos: {len(eventos)} | Consultas al dispositivo: 0 | "
+              f"Trabajo útil: {contexto['bloques']} bloques")
     return resultado
 
 
