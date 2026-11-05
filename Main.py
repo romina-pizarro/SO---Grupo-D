@@ -28,7 +28,7 @@ def modulo1():
 
         if opcion == "1":
             ejecutar(
-                "Modulo1/procesos_hilos",
+                "Modulo1/ProcesosHilos",
                 "comparar_procesos_hilos.py"
             )
 
@@ -59,7 +59,7 @@ def modulo2():
         if opcion == "1":
             ejecutar(
                 "Modulo2",
-                "main.py"
+                "simulacion_sincronizacion.py"
             )
 
         elif opcion == "2":
@@ -105,6 +105,33 @@ def modulo3():
             print("Opción inválida.")
 
 
+def modulo4():
+    while True:
+        print("\n" + "=" * 55)
+        print("MÓDULO 4 - ENTRADA/SALIDA Y ARCHIVOS")
+        print("=" * 55)
+        print("1. Entrada/Salida")
+        print("2. Sistema de archivos")
+        print("0. Volver")
+
+        opcion = input("\nSeleccione una opción: ")
+
+        if opcion == "1":
+            ejecutar(
+                "Modulo 4/EntradaSalida",
+                "comparar_es.py"
+            )
+
+        elif opcion == "2":
+            print("Sistema de archivos: pendiente de implementación.")
+
+        elif opcion == "0":
+            break
+
+        else:
+            print("Opción inválida.")
+
+
 def main():
     while True:
         print("\n" + "=" * 55)
@@ -113,6 +140,7 @@ def main():
         print("1. Módulo 1 - Procesos, hilos y planificación")
         print("2. Módulo 2 - Sincronización")
         print("3. Módulo 3 - Gestión de memoria")
+        print("4. Módulo 4 - Entrada/Salida y archivos")
         print("0. Salir")
 
         opcion = input("\nSeleccione una opción: ")
@@ -125,6 +153,9 @@ def main():
 
         elif opcion == "3":
             modulo3()
+
+        elif opcion == "4":
+            modulo4()
 
         elif opcion == "0":
             print("\nPrograma finalizado.")

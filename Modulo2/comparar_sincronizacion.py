@@ -1,6 +1,6 @@
 from threading import Thread
 
-from main import ejecutar_simulacion
+from Modulo2.simulacion_sincronizacion import ejecutar_simulacion
 import productor_sin as ps
 
 
