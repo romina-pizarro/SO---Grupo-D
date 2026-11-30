@@ -104,6 +104,39 @@ def modulo3():
         else:
             print("Opción inválida.")
 
+def sistema_archivo():
+    while True:
+        print("\n" + "=" * 55)
+        print("SISTEMA DE ARCHIVOS")
+        print("=" * 55)
+        print("1. Asignación contigua")
+        print("2. Asignación enlazada")
+        print("3. Asignación indexada")
+        print("4. Gestión de permisos")
+        print("0. Volver")
+
+        opcion = input("\nSeleccione una opción: ")
+
+        if opcion == "1":
+            print("Asignación contigua: pendiente de implementación")
+
+        elif opcion == "2":
+            print("Asingnación enlazada: pendiente de implementación")
+
+        elif opcion == "3":
+            ejecutar(
+                "Modulo 4/SistemaArchivos",
+                "asignacion_indexada.py"
+            )
+
+        elif opcion == "4":
+            print("Gestión de permisos: pendiente de implementación")
+
+        elif opcion == "0":
+            break
+
+        else: 
+            print("Opción inválida.")
 
 def modulo4():
     while True:
@@ -123,7 +156,7 @@ def modulo4():
             )
 
         elif opcion == "2":
-            print("Sistema de archivos: pendiente de implementación.")
+            sistema_archivo()
 
         elif opcion == "0":
             break
