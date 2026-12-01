@@ -1,0 +1,16 @@
+{
+  "Diana": {
+    "rol": "usuario",
+    "algoritmo": "pbkdf2_hmac_sha256",
+    "iteraciones": 200000,
+    "salt": "68487d79ad4be98de28f38640d5fb741",
+    "hash": "40265e1899060af44d356bd490b298a031a76325ca5548e5106429cdde372868"
+  },
+  "Alu": {
+    "rol": "administrador",
+    "algoritmo": "pbkdf2_hmac_sha256",
+    "iteraciones": 200000,
+    "salt": "e8b9642c89e4ef4014f5fc1882c621d5",
+    "hash": "a351b02bdc58a14ec16982887ea4aae3f968fd23c373647abd9df005831343a6"
+  }
+}
