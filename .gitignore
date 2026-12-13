@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Pruebas y cobertura
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Variables de entorno
+.env
+
+# Archivos temporales
+*.log
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/

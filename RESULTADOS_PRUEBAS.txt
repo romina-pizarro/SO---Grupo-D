@@ -1,0 +1,24 @@
+test_asignaciones_archivos (test_modulos.Modulos.test_asignaciones_archivos) ... ok
+test_auth (test_modulos.Modulos.test_auth) ... ok
+test_belady (test_modulos.Modulos.test_belady) ... ok
+test_buffer (test_modulos.Modulos.test_buffer) ... ok
+test_cifrado (test_modulos.Modulos.test_cifrado) ... ok
+test_disco (test_modulos.Modulos.test_disco) ... ok
+test_io (test_modulos.Modulos.test_io) ... ok
+test_memoria (test_modulos.Modulos.test_memoria) ... ok
+test_mensajes (test_modulos.Modulos.test_mensajes) ... ok
+test_ocioso_rr (test_modulos.Modulos.test_ocioso_rr) ... ok
+test_plan_clase (test_modulos.Modulos.test_plan_clase) ... ok
+test_procesos_reales (test_modulos.Modulos.test_procesos_reales) ... ok
+test_reemplazo (test_modulos.Modulos.test_reemplazo) ... ok
+test_rpc (test_modulos.Modulos.test_rpc) ... ok
+test_semaforos (test_modulos.Modulos.test_semaforos) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.426s
+
+OK
+
+Interfaz Tkinter: navegación y 18 operaciones verificadas mediante Xvfb (Linux).
+Cifrado y descifrado desde la interfaz verificados con diálogos de archivo simulados.
+Windows no probado directamente.
